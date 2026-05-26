@@ -1,0 +1,33 @@
+*           text=auto
+
+Makefile    text
+*.txt       text
+*.md        text diff=markdown
+*.sh        text eol=lf
+*.yaml      text
+*.yml       text
+*.html      text diff=html
+*.json      text
+*.toml      text
+*.css       text
+*.svg       text
+*.j2        text
+*.jinja     text
+*.cfg       text
+*.js        text
+
+*.t         text
+*.t3        binary
+*.t3m       text
+
+*.gif       binary
+*.jpg       binary
+*.pdf       binary
+*.bz        binary
+*.bz2       binary
+*.bzip2     binary
+*.gz        binary
+*.tar       binary
+*.tgz       binary
+*.zip       binary
+
