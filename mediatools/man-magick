@@ -1,0 +1,17 @@
+#!/bin/sh
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# This is a launcher script for the containerized mediatools tools.
+# See the deploy script for the list of tools included.
+
+image="ghcr.io/sectioncritical/mediatools:latest"
+tool="magick"
+
+# start podman machine if it is not already running
+if ! podman info >/dev/null 2>&1; then
+    podman machine start || exit 1
+fi
+
+# invoke the man page for the tool
+# shellcheck disable=SC2086
+exec podman run --rm -it "$image" "man" "$tool" "$@"

@@ -1,0 +1,26 @@
+#!/bin/sh
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# This is a launcher script for the containerized mediatools tools.
+# See the deploy script for the list of tools included.
+
+image="ghcr.io/sectioncritical/cppcheck:latest"
+tool="$(basename "$0")"
+
+# start podman machine if it is not already running
+if ! podman info >/dev/null 2>&1; then
+    podman machine start || exit 1
+fi
+
+# decide whether we need -it when running the container
+# use it when invoked from command line, do not use it if invoked from
+# a script or being piped
+tty_opts=
+if [ -t 0 ] && [ -t 1 ]; then
+    tty_opts="-it"
+fi
+
+# run the tool using the tool name
+# whatever directory we are in is mounted to /project
+# shellcheck disable=SC2086
+exec podman run --rm --userns=keep-id $tty_opts -v "$(pwd):/project" -w /project "$image" "$tool" "$@"
