@@ -52,6 +52,7 @@ RUN uv pip install \
     mkdocs-bootstrap==1.1.1 \
     mkdocs-bootswatch==1.1 \
     markdown-captions==2.1.2 \
+    mkdocs-git-revision-date-localized-plugin==1.5.0 \
     linkchecker==10.6.0 \
     git+https://github.com/kroesche/simple-photo-gallery.git@localmain \
     && uv cache clean
