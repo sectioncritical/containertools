@@ -4,7 +4,7 @@
 VER="0.1"
 
 # tool binaries provided by this container image
-BINTOOLS="properdocs gallery-init gallery-build purgecss linkchecker"
+BINTOOLS="properdocs gallery-init gallery-build purgecss linkchecker kerogen"
 # wrapper script to run this container image
 TOOL_SCRIPT=mkdocs-tool
 # base name of the image
@@ -30,7 +30,7 @@ usage()
     cat <<USAGE
 
 Build, deploy, and manage container tool for
-[properdocs, purgecss, linkchecker, simple-photo-gallery tools]
+[properdocs, purgecss, linkchecker, kerogen, simple-photo-gallery tools]
 
 Usage:
   deploy.sh [options]
@@ -50,6 +50,7 @@ The [mkdocs] container tool provides the following tools:
   * gallery-init
   * gallery-build
   * linkchecker
+  * kerogen
 
 USAGE
 }
@@ -147,6 +148,14 @@ testdeploy()
 
     printf "Checking gallery-build  ... "
     if gallery-build --help >/dev/null 2>&1; then
+        printf "OK\n"
+    else
+        printf "ERROR\n"
+        exitcode=1
+    fi
+
+    printf "Checking kerogen        ... "
+    if kerogen --h >/dev/null 2>&1; then
         printf "OK\n"
     else
         printf "ERROR\n"

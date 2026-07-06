@@ -43,6 +43,8 @@ COPY --from=ghcr.io/astral-sh/uv:0.11.25 /uv /uvx /bin/
 # create venv
 RUN uv venv /opt/venv
 
+COPY whl/kerogen-0.1.0-py3-none-any.whl /tmp/
+
 # install all the python packages, clean when finished
 RUN uv pip install \
     "setuptools<81" \
@@ -55,6 +57,7 @@ RUN uv pip install \
     mkdocs-git-revision-date-localized-plugin==1.5.0 \
     linkchecker==10.6.0 \
     git+https://github.com/kroesche/simple-photo-gallery.git@localmain \
+    /tmp/kerogen-0.1.0-py3-none-any.whl \
     && uv cache clean
 
 # delete unneeded cache folders
